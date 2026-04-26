@@ -138,9 +138,6 @@ class Compositor:
                 padded = padded.convert("RGBA")
 
             result = Image.alpha_composite(bg, padded)
-
-            if bg_mode == "RGB":
-                result = result.convert("RGB")
             return result
         else:
             # Simple paste mode (background is RGB).
