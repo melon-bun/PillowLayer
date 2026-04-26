@@ -4,7 +4,7 @@ import pytest
 
 
 def test_layer_creation():
-    from layer_system import Layer
+    from PillowLayer import Layer
 
     img = Image.new("RGB", (100, 100), color="red")
     layer = Layer(img, "test", (10, 20))
@@ -15,7 +15,7 @@ def test_layer_creation():
 
 
 def test_layer_uuid_from_image():
-    from layer_system import Layer
+    from PillowLayer import Layer
 
     img = Image.new("RGB", (100, 100), color="red")
     layer = Layer(img, "test", (0, 0))
@@ -24,7 +24,7 @@ def test_layer_uuid_from_image():
 
 
 def test_layer_uuid_same_for_same_image():
-    from layer_system import Layer
+    from PillowLayer import Layer
 
     img1 = Image.new("RGB", (100, 100), color="red")
     img2 = Image.new("RGB", (100, 100), color="red")
@@ -34,7 +34,7 @@ def test_layer_uuid_same_for_same_image():
 
 
 def test_layer_uuid_different_for_different_image():
-    from layer_system import Layer
+    from PillowLayer import Layer
 
     img1 = Image.new("RGB", (100, 100), color="red")
     img2 = Image.new("RGB", (100, 100), color="blue")
@@ -44,7 +44,7 @@ def test_layer_uuid_different_for_different_image():
 
 
 def test_layer_mode_rgba():
-    from layer_system import Layer
+    from PillowLayer import Layer
 
     img = Image.new("RGBA", (50, 50), color=(255, 0, 0, 128))
     layer = Layer(img, "rgba_layer", (5, 5))
@@ -52,7 +52,7 @@ def test_layer_mode_rgba():
 
 
 def test_layer_invalid_mode():
-    from layer_system import Layer
+    from PillowLayer import Layer
 
     img = Image.new("L", (10, 10), color=128)
     with pytest.raises(ValueError, match="Unsupported image mode"):
@@ -60,7 +60,7 @@ def test_layer_invalid_mode():
 
 
 def test_layer_default_position():
-    from layer_system import Layer
+    from PillowLayer import Layer
 
     img = Image.new("RGB", (10, 10), color="red")
     layer = Layer(img, "default_pos")
@@ -68,7 +68,7 @@ def test_layer_default_position():
 
 
 def test_layer_properties_read_only():
-    from layer_system import Layer
+    from PillowLayer import Layer
 
     img = Image.new("RGB", (10, 10), color="red")
     layer = Layer(img, "test")

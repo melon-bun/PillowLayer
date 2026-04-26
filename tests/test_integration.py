@@ -1,7 +1,7 @@
 import os
 import shutil
 from PIL import Image
-from layer_system import LayerManager
+from PillowLayer import LayerManager
 
 TEST_IMAGES = os.path.join(os.path.dirname(__file__), "..", "test_images")
 OUTPUT_DIR = os.path.join(os.path.dirname(__file__), "output")

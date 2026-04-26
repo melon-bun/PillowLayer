@@ -3,7 +3,7 @@ import pytest
 
 
 def test_compute_overlap_no_overlap():
-    from layer_system.compositor import Compositor
+    from PillowLayer.compositor import Compositor
 
     comp = Compositor()
     overlap = comp._compute_overlap(
@@ -14,7 +14,7 @@ def test_compute_overlap_no_overlap():
 
 
 def test_compute_overlap_partial():
-    from layer_system.compositor import Compositor
+    from PillowLayer.compositor import Compositor
 
     comp = Compositor()
     overlap = comp._compute_overlap(
@@ -25,7 +25,7 @@ def test_compute_overlap_partial():
 
 
 def test_compute_overlap_complete():
-    from layer_system.compositor import Compositor
+    from PillowLayer.compositor import Compositor
 
     comp = Compositor()
     overlap = comp._compute_overlap(
@@ -36,7 +36,7 @@ def test_compute_overlap_complete():
 
 
 def test_rgba_over_rgba_alpha_composite():
-    from layer_system.compositor import Compositor
+    from PillowLayer.compositor import Compositor
 
     comp = Compositor()
     bg = Image.new("RGBA", (100, 100), (255, 0, 0, 255))
@@ -47,7 +47,7 @@ def test_rgba_over_rgba_alpha_composite():
 
 
 def test_rgb_over_rgb_paste():
-    from layer_system.compositor import Compositor
+    from PillowLayer.compositor import Compositor
 
     comp = Compositor()
     bg = Image.new("RGB", (100, 100), (255, 0, 0))
@@ -59,7 +59,7 @@ def test_rgb_over_rgb_paste():
 
 def test_rgba_over_rgb_convert():
     """RGBA bg + RGB layer: RGB should be converted to RGBA for alpha_composite"""
-    from layer_system.compositor import Compositor
+    from PillowLayer.compositor import Compositor
 
     comp = Compositor()
     bg = Image.new("RGBA", (100, 100), (255, 0, 0, 255))
@@ -71,7 +71,7 @@ def test_rgba_over_rgb_convert():
 
 def test_alpha_composite_positional_correctness():
     """Verify that alpha_composite places the layer at the correct position."""
-    from layer_system.compositor import Compositor
+    from PillowLayer.compositor import Compositor
 
     comp = Compositor()
     bg = Image.new("RGBA", (100, 100), (255, 0, 0, 255))
@@ -86,7 +86,7 @@ def test_alpha_composite_positional_correctness():
 
 def test_paste_positional_correctness():
     """Verify that paste mode places the layer at the correct position."""
-    from layer_system.compositor import Compositor
+    from PillowLayer.compositor import Compositor
 
     comp = Compositor()
     bg = Image.new("RGB", (100, 100), (255, 0, 0))
@@ -101,7 +101,7 @@ def test_paste_positional_correctness():
 
 def test_rgba_over_rgb_paste_with_mask():
     """RGB bg + RGBA layer: paste uses layer as its own mask for alpha blending."""
-    from layer_system.compositor import Compositor
+    from PillowLayer.compositor import Compositor
 
     comp = Compositor()
     bg = Image.new("RGB", (100, 100), (255, 0, 0))
@@ -118,7 +118,7 @@ def test_rgba_over_rgb_paste_with_mask():
 
 def test_rgba_over_rgb_paste_fully_transparent():
     """RGB bg + fully transparent RGBA layer: bg should show through unchanged."""
-    from layer_system.compositor import Compositor
+    from PillowLayer.compositor import Compositor
 
     comp = Compositor()
     bg = Image.new("RGB", (100, 100), (255, 0, 0))

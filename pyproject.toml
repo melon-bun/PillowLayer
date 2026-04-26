@@ -22,4 +22,4 @@ dev = [
 ]
 
 [tool.setuptools.packages.find]
-include = ["layer_system*"]
+include = ["PillowLayer*"]

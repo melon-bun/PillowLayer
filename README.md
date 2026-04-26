@@ -30,7 +30,7 @@ pip install -e ".[dev]"
 
 ```python
 from PIL import Image
-from layer_system import LayerManager
+from PillowLayer import LayerManager
 
 manager = LayerManager()
 

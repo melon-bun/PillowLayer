@@ -3,7 +3,7 @@ import pytest
 
 
 def test_add_layer():
-    from layer_system import LayerManager
+    from PillowLayer import LayerManager
 
     manager = LayerManager()
     img = Image.new("RGB", (100, 100), color="red")
@@ -13,7 +13,7 @@ def test_add_layer():
 
 
 def test_add_layer_sets_canvas_size():
-    from layer_system import LayerManager
+    from PillowLayer import LayerManager
 
     manager = LayerManager()
     img1 = Image.new("RGB", (100, 100), color="red")
@@ -22,7 +22,7 @@ def test_add_layer_sets_canvas_size():
 
 
 def test_add_layer_duplicate_name():
-    from layer_system import LayerManager
+    from PillowLayer import LayerManager
 
     manager = LayerManager()
     img1 = Image.new("RGB", (100, 100), color="red")
@@ -33,7 +33,7 @@ def test_add_layer_duplicate_name():
 
 
 def test_insert_layer_bottom():
-    from layer_system import LayerManager
+    from PillowLayer import LayerManager
 
     manager = LayerManager()
     img1 = Image.new("RGB", (100, 100), color="red")
@@ -49,7 +49,7 @@ def test_insert_layer_bottom():
 
 
 def test_insert_layer_none_append():
-    from layer_system import LayerManager
+    from PillowLayer import LayerManager
 
     manager = LayerManager()
     img1 = Image.new("RGB", (100, 100), color="red")
@@ -62,7 +62,7 @@ def test_insert_layer_none_append():
 
 
 def test_remove_layer():
-    from layer_system import LayerManager
+    from PillowLayer import LayerManager
 
     manager = LayerManager()
     img1 = Image.new("RGB", (100, 100), color="red")
@@ -76,7 +76,7 @@ def test_remove_layer():
 
 
 def test_remove_layer_not_found():
-    from layer_system import LayerManager
+    from PillowLayer import LayerManager
 
     manager = LayerManager()
     img = Image.new("RGB", (100, 100), color="red")
@@ -86,7 +86,7 @@ def test_remove_layer_not_found():
 
 
 def test_get_layer():
-    from layer_system import LayerManager
+    from PillowLayer import LayerManager
 
     manager = LayerManager()
     img = Image.new("RGB", (100, 100), color="red")
@@ -96,7 +96,7 @@ def test_get_layer():
 
 
 def test_get_layer_not_found():
-    from layer_system import LayerManager
+    from PillowLayer import LayerManager
 
     manager = LayerManager()
     with pytest.raises(KeyError):
@@ -104,7 +104,7 @@ def test_get_layer_not_found():
 
 
 def test_render_empty_raises():
-    from layer_system import LayerManager
+    from PillowLayer import LayerManager
 
     manager = LayerManager()
     with pytest.raises(RuntimeError):
@@ -112,7 +112,7 @@ def test_render_empty_raises():
 
 
 def test_render_rgb_rgb():
-    from layer_system import LayerManager
+    from PillowLayer import LayerManager
 
     manager = LayerManager()
     bg = Image.new("RGB", (100, 100), (255, 0, 0))
@@ -125,7 +125,7 @@ def test_render_rgb_rgb():
 
 
 def test_render_rgba_rgba():
-    from layer_system import LayerManager
+    from PillowLayer import LayerManager
 
     manager = LayerManager()
     bg = Image.new("RGBA", (100, 100), (255, 0, 0, 255))
