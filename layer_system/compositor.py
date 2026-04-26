@@ -142,5 +142,8 @@ class Compositor:
         else:
             # Simple paste mode (background is RGB).
             result = canvas.copy()
-            result.paste(layer_for_composite, layer_position)
+            if layer_for_composite.mode == "RGBA":
+                result.paste(layer_for_composite, layer_position, layer_for_composite)
+            else:
+                result.paste(layer_for_composite, layer_position)
             return result

@@ -97,3 +97,34 @@ def test_paste_positional_correctness():
     assert result.getpixel((55, 55)) == (0, 0, 255)
     # Pixel outside the layer region.
     assert result.getpixel((5, 5)) == (255, 0, 0)
+
+
+def test_rgba_over_rgb_paste_with_mask():
+    """RGB bg + RGBA layer: paste uses layer as its own mask for alpha blending."""
+    from layer_system.compositor import Compositor
+
+    comp = Compositor()
+    bg = Image.new("RGB", (100, 100), (255, 0, 0))
+    # Semi-transparent blue (alpha=128)
+    rgba_layer = Image.new("RGBA", (50, 50), (0, 0, 255, 128))
+    result = comp.composite(bg, rgba_layer, (25, 25))
+
+    # Pixel inside overlay region should be blended (not solid blue, not solid red)
+    pixel = result.getpixel((50, 50))
+    assert pixel[0] < 255  # Some red component reduced by blending
+    assert pixel[2] > 0    # Some blue component present
+    assert result.mode == "RGB"
+
+
+def test_rgba_over_rgb_paste_fully_transparent():
+    """RGB bg + fully transparent RGBA layer: bg should show through unchanged."""
+    from layer_system.compositor import Compositor
+
+    comp = Compositor()
+    bg = Image.new("RGB", (100, 100), (255, 0, 0))
+    # Fully transparent (alpha=0)
+    rgba_layer = Image.new("RGBA", (50, 50), (0, 0, 255, 0))
+    result = comp.composite(bg, rgba_layer, (25, 25))
+
+    # Pixels under the overlay should still be the original red (transparent = no effect)
+    assert result.getpixel((50, 50)) == (255, 0, 0)
