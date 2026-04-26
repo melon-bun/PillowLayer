@@ -11,14 +11,13 @@ A lightweight Python library for managing image layers and compositing them into
 - **Layer CRUD** — add, remove, query, and insert layers at arbitrary positions
 - **Smart Compositing** — automatically chooses between `paste` and `alpha_composite` based on image modes (RGB/RGBA)
 - **Overlap Handling** — computes overlapping regions and handles partial/out-of-bounds layers
-- **Content-based Identity** — each layer gets a SHA256 UUID derived from its image data
 - **Pure Pillow** — works with `PIL.Image` objects, no extra dependencies beyond Pillow
 
 ## Installation
 
 ```bash
 # Clone the repo
-git clone https://github.com/your-username/PillowLayer.git
+git clone https://github.com/melon-bun/PillowLayer.git
 cd PillowLayer
 
 # Install with pip

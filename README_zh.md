@@ -11,14 +11,13 @@
 - **图层 CRUD** — 添加、删除、查询、在指定位置插入图层
 - **智能合成** — 根据图像模式（RGB/RGBA）自动选择 `paste` 或 `alpha_composite`
 - **重叠区域处理** — 自动计算重叠区域，处理部分超出画布边界的情况
-- **内容标识** — 每个图层基于图像数据的 SHA256 哈希自动生成唯一 ID
 - **纯 Pillow** — 直接操作 `PIL.Image` 对象，除 Pillow 外无其他依赖
 
 ## 安装
 
 ```bash
 # 克隆仓库
-git clone https://github.com/your-username/PillowLayer.git
+git clone https://github.com/melon-bun/PillowLayer.git
 cd PillowLayer
 
 # pip 安装
