@@ -139,3 +139,53 @@ def test_image3_with_others():
 
     manager.add_layer(img2, "overlay_rgba", position=(200, 100))
     manager.render().save(os.path.join(out_dir, "step3_add_rgba.png"))
+
+
+def test_image3_over_rgba():
+    """image3 as overlay on image2 (RGBA) background."""
+    manager = LayerManager()
+    img2 = Image.open(os.path.join(TEST_IMAGES, "image2_rgba.png"))
+    img3 = Image.open(os.path.join(TEST_IMAGES, "image3.png"))
+
+    out_dir = os.path.join(OUTPUT_DIR, "test_image3_over_rgba")
+    os.makedirs(out_dir, exist_ok=True)
+
+    manager.add_layer(img2, "bg", position=(0, 0))
+    manager.render().save(os.path.join(out_dir, "step1_rgba_bg.png"))
+
+    manager.add_layer(img3, "overlay", position=(30, 30))
+    manager.render().save(os.path.join(out_dir, "step2_image3_over_rgba.png"))
+
+
+def test_image3_over_rgb():
+    """image3 as overlay on image1 (RGB) background."""
+    manager = LayerManager()
+    img1 = Image.open(os.path.join(TEST_IMAGES, "image1_rgb.png"))
+    img3 = Image.open(os.path.join(TEST_IMAGES, "image3.png"))
+
+    out_dir = os.path.join(OUTPUT_DIR, "test_image3_over_rgb")
+    os.makedirs(out_dir, exist_ok=True)
+
+    manager.add_layer(img1, "bg", position=(0, 0))
+    manager.render().save(os.path.join(out_dir, "step1_rgb_bg.png"))
+
+    manager.add_layer(img3, "overlay", position=(20, 20))
+    manager.render().save(os.path.join(out_dir, "step2_image3_over_rgb.png"))
+
+
+def test_image3_outside_bg():
+    """image3 as overlay positioned completely outside the background."""
+    manager = LayerManager()
+    img1 = Image.open(os.path.join(TEST_IMAGES, "image1_rgb.png"))
+    img3 = Image.open(os.path.join(TEST_IMAGES, "image3.png"))
+
+    out_dir = os.path.join(OUTPUT_DIR, "test_image3_outside_bg")
+    os.makedirs(out_dir, exist_ok=True)
+
+    manager.add_layer(img1, "bg", position=(0, 0))
+    manager.render().save(os.path.join(out_dir, "step1_bg.png"))
+
+    # Position image3 so it has no overlap with the background at all
+    img1_w, img1_h = img1.size
+    manager.add_layer(img3, "outside", position=(img1_w + 10, img1_h + 10))
+    manager.render().save(os.path.join(out_dir, "step2_no_overlap.png"))
