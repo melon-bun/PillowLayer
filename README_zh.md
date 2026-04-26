@@ -1,5 +1,8 @@
 # PillowLayer
 
+<!-- LOGO_PLACEHOLDER: Paste your logo image here (recommended: 200x80px) -->
+<!-- Example: ![Logo](logo.png) -->
+
 [English](README.md) | 中文
 
 轻量级 Python 图层管理库，基于 [Pillow](https://python-pillow.org/) 实现对图层的增删改查和最终渲染合成。
@@ -62,6 +65,65 @@ result.save("output.png")
 | RGBA | RGBA | `alpha_composite`（裁剪重叠区域 + padding） |
 
 图层部分或完全超出画布边界时会自动处理，仅合成重叠区域。
+
+## API
+
+### LayerManager
+
+`manager = LayerManager()`
+
+#### add_layer(image, name, position=(0, 0)) -> Layer
+
+在图层栈顶部添加图层。第一个图层决定画布尺寸。
+
+- `image`: PIL Image 对象（RGB 或 RGBA）
+- `name`: 唯一图层名称
+- `position`: 左上角坐标 (x, y)，默认 (0, 0)
+- 返回: Layer 实例
+
+#### insert_layer(image, name, position=(0, 0), index=None) -> Layer
+
+在渲染顺序的指定位置插入图层。
+
+- `image`: PIL Image 对象
+- `name`: 唯一图层名称
+- `position`: 左上角坐标 (x, y)，默认 (0, 0)
+- `index`: 在图层顺序中的位置 — 0 = 底层，None = 顶层（等同于 add_layer）
+- 返回: Layer 实例
+
+#### remove_layer(name) -> None
+
+按名称删除图层。
+
+- 抛出: `KeyError`（图层不存在时）
+
+#### get_layer(name) -> Layer
+
+按名称获取图层。
+
+- 抛出: `KeyError`（图层不存在时）
+
+#### list_layers() -> list[Layer]
+
+返回所有图层，按渲染顺序排列（底层 → 顶层）。
+
+#### render() -> Image
+
+合成所有图层并返回最终的 PIL Image。
+
+- 抛出: `RuntimeError`（manager 为空时）
+
+### Layer
+
+Layer 对象由 LayerManager 方法返回，只读属性：
+
+| 属性 | 类型 | 说明 |
+|------|------|------|
+| `name` | str | 图层名称 |
+| `image` | PIL.Image | 图像数据 |
+| `uuid` | str | 图像字节的 SHA256 哈希 |
+| `position` | tuple[int, int] | 左上角坐标 (x, y) |
+| `mode` | str | `"RGB"` 或 `"RGBA"` |
 
 ## 许可证
 
