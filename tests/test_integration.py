@@ -119,3 +119,23 @@ def test_render_rgba_rgba_partial_overlap():
     # Position partially out of bounds
     manager.add_layer(layer, "partial", position=(400, 200))
     manager.render().save(os.path.join(out_dir, "step2_partial_overlap.png"))
+
+
+def test_image3_with_others():
+    """image3 as background with image1 and image2 layered on top."""
+    manager = LayerManager()
+    img3 = Image.open(os.path.join(TEST_IMAGES, "image3.png"))
+    img1 = Image.open(os.path.join(TEST_IMAGES, "image1_rgb.png"))
+    img2 = Image.open(os.path.join(TEST_IMAGES, "image2_rgba.png"))
+
+    out_dir = os.path.join(OUTPUT_DIR, "test_image3_with_others")
+    os.makedirs(out_dir, exist_ok=True)
+
+    manager.add_layer(img3, "bg", position=(0, 0))
+    manager.render().save(os.path.join(out_dir, "step1_add_bg.png"))
+
+    manager.add_layer(img1, "overlay_rgb", position=(50, 50))
+    manager.render().save(os.path.join(out_dir, "step2_add_rgb.png"))
+
+    manager.add_layer(img2, "overlay_rgba", position=(200, 100))
+    manager.render().save(os.path.join(out_dir, "step3_add_rgba.png"))
