@@ -1,7 +1,6 @@
 # PillowLayer
 
-<!-- LOGO_PLACEHOLDER: Paste your logo image here (recommended: 200x80px) -->
-<!-- Example: ![Logo](logo.png) -->
+![Logo](logo.png)
 
 [English](README.md) | 中文
 
