@@ -1,4 +1,6 @@
-# layer-system
+# PillowLayer
+
+[English](README.md) | 中文
 
 轻量级 Python 图层管理库，基于 [Pillow](https://python-pillow.org/) 实现对图层的增删改查和最终渲染合成。
 
@@ -14,8 +16,8 @@
 
 ```bash
 # 克隆仓库
-git clone https://github.com/your-username/layer-system.git
-cd layer-system
+git clone https://github.com/your-username/PillowLayer.git
+cd PillowLayer
 
 # pip 安装
 pip install .
@@ -44,78 +46,6 @@ watermark = Image.open("watermark.png")
 manager.insert_layer(watermark, "watermark", position=(0, 0), index=0)
 
 # 渲染最终图像
-result = manager.render()
-result.save("output.png")
-```
-
-## API
-
-### Layer
-
-表示单个图层，由 `LayerManager` 自动创建。
-
-| 属性 | 类型 | 说明 |
-|------|------|------|
-| `name` | `str` | 图层名称（同一 manager 内唯一） |
-| `image` | `PIL.Image` | 图层图像数据 |
-| `uuid` | `str` | 图像数据的 SHA256 哈希值 |
-| `position` | `tuple[int, int]` | 左上角坐标 (x, y) |
-| `mode` | `str` | 图像模式：`"RGB"` 或 `"RGBA"` |
-
-### LayerManager
-
-管理图层堆栈并合成最终图像。
-
-```python
-manager = LayerManager()
-```
-
-#### add_layer(image, name, position=(0, 0)) -> Layer
-
-在图层栈顶部添加图层。第一个图层决定输出画布的尺寸。
-
-```python
-manager.add_layer(img, "bg", position=(0, 0))
-```
-
-#### insert_layer(image, name, position=(0, 0), index=None) -> Layer
-
-在指定位置插入图层。`index=0` 插入到底层，`index=None` 等同于 `add_layer`。
-
-```python
-manager.insert_layer(img, "bottom", position=(0, 0), index=0)
-```
-
-#### remove_layer(name) -> None
-
-按名称删除图层。图层不存在时抛出 `KeyError`。
-
-```python
-manager.remove_layer("logo")
-```
-
-#### get_layer(name) -> Layer
-
-按名称获取图层。图层不存在时抛出 `KeyError`。
-
-```python
-layer = manager.get_layer("bg")
-```
-
-#### list_layers() -> list[Layer]
-
-返回所有图层，按渲染顺序排列（底层 → 顶层）。
-
-```python
-for layer in manager.list_layers():
-    print(layer.name)
-```
-
-#### render() -> PIL.Image
-
-合成所有图层并返回最终图像。manager 为空时抛出 `RuntimeError`。
-
-```python
 result = manager.render()
 result.save("output.png")
 ```
