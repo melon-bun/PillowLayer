@@ -189,3 +189,44 @@ def test_image3_outside_bg():
     img1_w, img1_h = img1.size
     manager.add_layer(img3, "outside", position=(img1_w + 10, img1_h + 10))
     manager.render().save(os.path.join(out_dir, "step2_no_overlap.png"))
+
+
+def test_image3_self_overlay():
+    """image3 as both background and overlay with offset position."""
+    manager = LayerManager()
+    img3 = Image.open(os.path.join(TEST_IMAGES, "image3.png"))
+
+    out_dir = os.path.join(OUTPUT_DIR, "test_image3_self_overlay")
+    os.makedirs(out_dir, exist_ok=True)
+
+    manager.add_layer(img3, "bg", position=(0, 0))
+    manager.render().save(os.path.join(out_dir, "step1_bg.png"))
+
+    manager.add_layer(img3, "overlay", position=(80, 60))
+    manager.render().save(os.path.join(out_dir, "step2_self_overlay.png"))
+
+
+def test_six_layers():
+    """Add 6 layers randomly picked from image1-3 with offset positions."""
+    import random
+    random.seed(42)
+
+    manager = LayerManager()
+    img1 = Image.open(os.path.join(TEST_IMAGES, "image1_rgb.png"))
+    img2 = Image.open(os.path.join(TEST_IMAGES, "image2_rgba.png"))
+    img3 = Image.open(os.path.join(TEST_IMAGES, "image3.png"))
+    images = [("img1", img1), ("img2", img2), ("img3", img3)]
+
+    out_dir = os.path.join(OUTPUT_DIR, "test_six_layers")
+    os.makedirs(out_dir, exist_ok=True)
+
+    # First layer determines canvas size (image3 is largest, pick it first)
+    manager.add_layer(img3, "layer0", position=(0, 0))
+    manager.render().save(os.path.join(out_dir, "step1_layer0.png"))
+
+    for i in range(1, 6):
+        name, img = random.choice(images)
+        x = random.randint(0, 200)
+        y = random.randint(0, 150)
+        manager.add_layer(img, f"layer{i}_{name}", position=(x, y))
+        manager.render().save(os.path.join(out_dir, f"step{i+1}_layer{i}_{name}.png"))
